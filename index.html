@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAUL HUB | FOREVER KEYLESS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030817;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:35px 18px 25px;
+ background:radial-gradient(ellipse at top,#103d85,#07152d 65%,#030817);
+ border-bottom:1px solid #167cff;
+}
+.logo{
+ width:210px;max-width:80%;
+ border-radius:15px;
+ filter:drop-shadow(0 0 20px #168aff55);
+}
+.brand{
+ font-size:clamp(35px,10vw,60px);
+ font-weight:1000;font-style:italic;
+ letter-spacing:2px;
+ background:linear-gradient(90deg,#d8edff,#168bff,#fff);
+ -webkit-background-clip:text;
+ color:transparent;
+ margin:18px 0 5px;
+}
+.tagline{
+ color:#62b6ff;font-size:13px;
+ letter-spacing:5px;font-weight:bold;
+}
+.subtitle{
+ color:#9cbde7;font-size:12px;
+ letter-spacing:3px;margin-top:17px;
+}
+.status{
+ display:inline-block;margin-top:18px;
+ padding:8px 18px;border:1px solid #197bdf;
+ border-radius:30px;color:#69baff;font-size:12px;
+}
+main{max-width:850px;margin:auto;padding:22px}
+.section-title{
+ color:#64b6ff;letter-spacing:2px;
+ font-size:19px;
+}
+input,select{
+ width:100%;padding:15px;margin:9px 0;
+ border-radius:10px;border:1px solid #195ba5;
+ background:#0b1931;color:white;font-size:15px;
+}
+.card{
+ padding:19px;margin:16px 0;
+ border-radius:13px;
+ background:linear-gradient(145deg,#102342,#071225);
+ border:1px solid #174d8d;
+ box-shadow:0 0 15px #006dff12;
+}
+.card h3{color:#68baff;margin:0 0 10px}
+.desc{color:#a9bfdc;font-size:14px;line-height:1.6}
+.category{color:#479eff;font-size:12px}
+button,.discord{
+ display:inline-block;padding:12px 18px;
+ border:1px solid #328fff;border-radius:9px;
+ background:linear-gradient(100deg,#0755bd,#168cff);
+ color:white;font-weight:bold;text-decoration:none;
+ cursor:pointer;margin-top:10px;
+}
+.discord{
+ display:block;text-align:center;
+ padding:16px;margin:25px 0;
+}
+footer{
+ text-align:center;padding:25px;
+ color:#7894b8;font-size:12px;
+ border-top:1px solid #183b68;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <img src="file_000000008e608211919ada93423fcca81.png"
+ class="logo" alt="PAUL HUB Logo">
+
+ <h1 class="brand">PAUL HUB</h1>
+ <div class="tagline">FOREVER KEYLESS</div>
+ <div class="subtitle">ROBLOX SCRIPT LIBRARY</div>
+ <div class="status">● PAUL HUB</div>
+</header>
+
+<main>
+ <h2 class="section-title">SCRIPT LIBRARY</h2>
+ <p class="desc">Welcome to the official PAUL HUB collection.</p>
+
+ <input id="search" placeholder="⌕ Search scripts..." oninput="render()">
+
+ <select id="category" onchange="render()">
+  <option value="All">All Categories</option>
+  <option value="Universal">Universal</option>
+  <option value="MM2">MM2</option>
+  <option value="Other">Other</option>
+ </select>
+
+ <div id="scripts"></div>
+
+ <a class="discord" href="https://discord.gg/YOURINVITE">
+  JOIN OUR DISCORD
+ </a>
+</main>
+
+<footer>
+ PAUL HUB © 2026<br>
+ FOREVER KEYLESS
+</footer>
+
+<script>
+const scriptList=[
+ {
+  name:"PAUL HUB Welcome",
+  category:"Universal",
+  description:"Welcome to the PAUL HUB script library.",
+  code:"-- PAUL HUB\nprint('Welcome to PAUL HUB')"
+ }
+];
+
+function render(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const category=document.getElementById("category").value;
+ const area=document.getElementById("scripts");
+ area.innerHTML="";
+
+ const found=scriptList.filter(s=>
+ s.name.toLowerCase().includes(search)&&
+ (category==="All"||s.category===category)
+ );
+
+ if(!found.length){
+  area.textContent="No scripts found.";
+  return;
+ }
+
+ found.forEach(s=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const title=document.createElement("h3");
+  title.textContent=s.name;
+  const cat=document.createElement("div");
+  cat.className="category";
+  cat.textContent=s.category;
+  const desc=document.createElement("p");
+  desc.className="desc";
+  desc.textContent=s.description;
+  const btn=document.createElement("button");
+  btn.textContent="COPY SCRIPT";
+  btn.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(s.code);
+    btn.textContent="COPIED!";
+    setTimeout(()=>btn.textContent="COPY SCRIPT",1500);
+   }catch(e){
+    alert("Clipboard unavailable. Try Chrome.");
+   }
+  };
+  card.append(title,cat,desc,btn);
+  area.appendChild(card);
+ });
+}
+render();
+</script>
+</body>
+</html>
